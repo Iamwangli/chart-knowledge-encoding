@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+    <linearGradient id="gradData" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f0fe;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#d2e3fc;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="gradChart" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fef7e0;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#feefc3;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="gradRecov" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e6f4ea;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#ceead6;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="500" fill="#fafafa" rx="10"/>
+
+  <!-- 左侧：数据与关系 -->
+  <rect x="50" y="80" width="180" height="120" rx="8" fill="url(#gradData)" stroke="#4285f4" stroke-width="2"/>
+  <text x="140" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a56db">数据 a</text>
+  <text x="140" y="135" text-anchor="middle" font-size="14" fill="#333">关系 R(a,q)</text>
+  <text x="140" y="160" text-anchor="middle" font-size="12" fill="#666">意图 q 驱动</text>
+  <!-- 输入意图 q 的标签 -->
+  <text x="140" y="65" text-anchor="middle" font-size="13" fill="#888" font-style="italic">问题: “趋势如何？”</text>
+
+  <!-- 编码箭头 f -->
+  <line x1="230" y1="180" x2="330" y2="180" stroke="#333" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <text x="280" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#e37400">编码 f</text>
+  <text x="280" y="200" text-anchor="middle" font-size="11" fill="#666">(视觉语法)</text>
+
+  <!-- 中间：图 d -->
+  <rect x="340" y="80" width="180" height="140" rx="8" fill="url(#gradChart)" stroke="#f9ab00" stroke-width="2"/>
+  <text x="430" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#e37400">图 d</text>
+  <!-- 简化的图表示意 -->
+  <line x1="370" y1="175" x2="370" y2="135" stroke="#999" stroke-width="1"/>
+  <line x1="370" y1="175" x2="500" y2="175" stroke="#999" stroke-width="1"/>
+  <polyline points="370,170 400,155 430,160 460,140 490,130" fill="none" stroke="#d93025" stroke-width="2"/>
+  <text x="430" y="200" text-anchor="middle" font-size="11" fill="#666">+ ε (信息损失)</text>
+
+  <!-- 解码箭头 g -->
+  <line x1="520" y1="180" x2="620" y2="180" stroke="#333" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <text x="570" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#188038">解码 g</text>
+  <text x="570" y="200" text-anchor="middle" font-size="11" fill="#666">(视觉理解器)</text>
+
+  <!-- 右侧：还原数据与关系 -->
+  <rect x="630" y="80" width="150" height="120" rx="8" fill="url(#gradRecov)" stroke="#34a853" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="705" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#188038">P(a', R')</text>
+  <text x="705" y="140" text-anchor="middle" font-size="13" fill="#333">概率分布</text>
+  <text x="705" y="165" text-anchor="middle" font-size="11" fill="#666">上下文 c 影响</text>
+
+  <!-- 底部循环标注 -->
+  <path d="M 520 250 Q 430 280 340 250" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+  <text x="430" y="275" text-anchor="middle" font-size="12" fill="#666">验证: g(d) ≈ (a, R) ?</text>
+
+  <!-- 底部通信模型标注 -->
+  <text x="400" y="420" text-anchor="middle" font-size="14" fill="#555" font-weight="bold">通信模型：发送端（编码）→ 信道（图）→ 接收端（解码）</text>
+
+  <!-- 标题 -->
+  <text x="400" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">图作为知识编码的通信模型</text>
+</svg>

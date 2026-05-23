@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#fafafa" rx="10"/>
+
+  <!-- 标题 -->
+  <text x="400" y="35" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">解码的欠定性：同一张图可能对应多组原始数据</text>
+
+  <!-- 左侧：三组原始数据 -->
+  <text x="100" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a56db">原始数据 a₁, a₂, a₃</text>
+  <rect x="30" y="95" width="140" height="90" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="100" y="120" text-anchor="middle" font-size="11" fill="#333">月份 | 销售额</text>
+  <text x="100" y="138" text-anchor="middle" font-size="11" fill="#333">1月  | 100</text>
+  <text x="100" y="155" text-anchor="middle" font-size="11" fill="#333">2月  | 130</text>
+  <text x="100" y="172" text-anchor="middle" font-size="11" fill="#333">3月  | 115</text>
+
+  <rect x="30" y="200" width="140" height="90" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="100" y="225" text-anchor="middle" font-size="11" fill="#333">月份 | 销售额</text>
+  <text x="100" y="243" text-anchor="middle" font-size="11" fill="#333">1月  | 101</text>
+  <text x="100" y="260" text-anchor="middle" font-size="11" fill="#333">2月  | 131</text>
+  <text x="100" y="277" text-anchor="middle" font-size="11" fill="#333">3月  | 114</text>
+
+  <rect x="30" y="305" width="140" height="90" rx="5" fill="#e8f0fe" stroke="#4285f4" stroke-width="1.5"/>
+  <text x="100" y="330" text-anchor="middle" font-size="11" fill="#333">月份 | 销售额</text>
+  <text x="100" y="348" text-anchor="middle" font-size="11" fill="#333">1月  | 99</text>
+  <text x="100" y="365" text-anchor="middle" font-size="11" fill="#333">2月  | 129</text>
+  <text x="100" y="382" text-anchor="middle" font-size="11" fill="#333">3月  | 116</text>
+
+  <!-- 汇聚箭头 -->
+  <line x1="170" y1="140" x2="260" y2="240" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow2)"/>
+  <line x1="170" y1="245" x2="260" y2="240" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow2)"/>
+  <line x1="170" y1="350" x2="260" y2="240" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow2)"/>
+  <text x="200" y="230" text-anchor="middle" font-size="11" fill="#888">多对一映射</text>
+
+  <!-- 中间的图 d -->
+  <rect x="270" y="180" width="160" height="120" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="2"/>
+  <text x="350" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#e37400">图 d</text>
+  <text x="350" y="230" text-anchor="middle" font-size="11" fill="#666">视觉上无法区分</text>
+  <!-- 简化折线 -->
+  <polyline points="290,285 320,260 350,270 380,245 410,255" fill="none" stroke="#d93025" stroke-width="2"/>
+  <text x="350" y="295" text-anchor="middle" font-size="10" fill="#999">像素分辨率有限</text>
+
+  <!-- 解码箭头 -->
+  <line x1="430" y1="240" x2="520" y2="240" stroke="#333" stroke-width="2.5" marker-end="url(#arrow2)"/>
+  <text x="475" y="230" text-anchor="middle" font-size="13" font-weight="bold" fill="#188038">解码 g</text>
+
+  <!-- 右侧：概率分布 -->
+  <rect x="530" y="130" width="240" height="220" rx="8" fill="#e6f4ea" stroke="#34a853" stroke-width="2"/>
+  <text x="650" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#188038">P(a' | d)</text>
+  <text x="650" y="180" text-anchor="middle" font-size="12" fill="#333">概率分布（非唯一值）</text>
+
+  <!-- 柱状概率示意 -->
+  <rect x="560" y="200" width="40" height="100" fill="#34a853" opacity="0.8"/>
+  <text x="580" y="315" text-anchor="middle" font-size="10" fill="#333">a₁' 高概率</text>
+
+  <rect x="615" y="220" width="40" height="80" fill="#34a853" opacity="0.7"/>
+  <text x="635" y="315" text-anchor="middle" font-size="10" fill="#333">a₂' 中概率</text>
+
+  <rect x="670" y="240" width="40" height="60" fill="#34a853" opacity="0.5"/>
+  <text x="690" y="315" text-anchor="middle" font-size="10" fill="#333">a₃' 低概率</text>
+
+  <rect x="725" y="260" width="40" height="40" fill="#34a853" opacity="0.3"/>
+  <text x="745" y="315" text-anchor="middle" font-size="9" fill="#666">其他</text>
+
+  <!-- 底部注释 -->
+  <text x="400" y="460" text-anchor="middle" font-size="14" fill="#555">由于编码 f 的多对一性质和信息损失 ε，完美逆解在数学上不可能。</text>
+  <text x="400" y="485" text-anchor="middle" font-size="13" fill="#777">好的解码器应输出不确定性分布，而非强行给出唯一答案。</text>
+</svg>
